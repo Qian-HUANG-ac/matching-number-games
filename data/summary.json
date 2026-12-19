@@ -1,0 +1,79 @@
+{
+  "game": "Matching Number Games",
+  "inventor": "Ceebis",
+  "matchup": "Ace vs League 1.8",
+  "rules": "1.9",
+  "notes": [
+    "Each row is one deal played twice with reversed seats. Ace wins are coded 1 and losses 0. First means asking first.",
+    "Seats lists Ace wins as first and second. Paired lists deals with zero, one and two Ace wins.",
+    "Each 95% interval uses the mean of the two game scores per deal and 1.96 times the standard error across deals.",
+    "Node and Chrome are separate runs. The combined figures are descriptive only, with equal weight per deal."
+  ],
+  "node": {
+    "deals": 1600,
+    "games": 3200,
+    "wins": 1690,
+    "losses": 1510,
+    "rate": 0.528125,
+    "ci95": [
+      0.5160729128576341,
+      0.5401770871423658
+    ],
+    "seats": [
+      860,
+      830
+    ],
+    "paired": [
+      151,
+      1208,
+      241
+    ],
+    "meanRounds": 6.6275,
+    "csv": "node.csv",
+    "sha256": "ac694cdd9b7bcc80371af531cb87d785246f304f4fdab9d036ad2af9b991d66d"
+  },
+  "chrome": {
+    "deals": 1000,
+    "games": 2000,
+    "wins": 1072,
+    "losses": 928,
+    "rate": 0.536,
+    "ci95": [
+      0.5211684504767283,
+      0.5508315495232717
+    ],
+    "seats": [
+      521,
+      551
+    ],
+    "paired": [
+      81,
+      766,
+      153
+    ],
+    "meanRounds": 6.278,
+    "csv": "chrome.csv",
+    "sha256": "242fc9bdd3db009113c429d6474f49aa72ed664319019875982400032bb353d0"
+  },
+  "combined": {
+    "deals": 2600,
+    "games": 5200,
+    "wins": 2762,
+    "losses": 2438,
+    "rate": 0.5311538461538462,
+    "ci95": [
+      0.5217977746198917,
+      0.5405099176878007
+    ],
+    "seats": [
+      1381,
+      1381
+    ],
+    "paired": [
+      232,
+      1974,
+      394
+    ],
+    "meanRounds": 6.493076923076923
+  }
+}
