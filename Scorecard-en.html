@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ace vs. 1.8 · Matching Number Games</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16382d;background:#f6f3eb;font:16px/1.82 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,.wrap{max-width:870px;margin:auto;padding:0 24px}header{background:#103b30;color:#fff9e7;border-bottom:4px solid #d6ad66;padding:26px 0 42px}nav,.metric,.row,.ticks{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav b,h1,h2,.metric strong{font-family:Georgia,"SimSun",serif}nav b{font-size:21px}nav span{font-size:14px}a{color:#196850;text-underline-offset:4px}.play{display:inline-block;background:#ecc77f;color:#132d24;text-decoration:none;padding:9px 23px;font-weight:bold;border-radius:8px}h1{font-size:clamp(34px,6vw,51px);line-height:1.28;margin:39px 0 10px}h2{font-size:clamp(25px,4.2vw,33px);margin:7px 0 9px;line-height:1.3}section{margin:25px 0;padding:27px 31px;background:#fffdf6;border:1px solid #dedacc;border-radius:14px}p{margin:10px 0 14px}.metric{background:#e8efe2;padding:8px 18px 14px;border-radius:10px}.metric strong{font-size:clamp(40px,7vw,60px);color:#125641;line-height:1.4}.metric span{font-size:14px}.over{letter-spacing:.07em;color:#85521b;font-size:14px;font-weight:bold}.chart{position:relative;background:#e2e4d8;margin:33px 8px 11px;height:7px;border-radius:6px}.mid{position:absolute;background:#ae742d;width:2px;left:50%;top:-10px;height:27px}.whisker{background:#1d6b4c;position:absolute;top:-2px;height:11px;border-radius:5px}.chart span{position:absolute;width:18px;height:18px;border:3px solid white;box-shadow:0 0 0 1px #235e4a;border-radius:50%;background:#235e4a;top:-5px;transform:translateX(-50%)}small,.note{font-size:14px;color:#496452}.ticks{margin-bottom:20px}.row{border-top:1px solid #d0dace;padding-top:13px;font-size:15px}.row b{color:#176548}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 6px;border-bottom:1px solid #d4dfd5;text-align:right}td:first-child,th:first-child{text-align:left}td small{display:block;font-size:12px}summary{cursor:pointer;font-weight:bold;color:#196850}footer{margin:25px auto 50px}@media(max-width:550px){main,.wrap{padding:0 14px}section{padding:18px 14px}.row{gap:4px}body{font-size:15px}td,th{font-size:13px;padding:7px 3px}td small{font-size:10px}}
+
+body{line-height:1.55}
+nav a{color:inherit}nav b{margin-right:auto}
+.links{display:flex;flex-wrap:wrap;gap:12px 18px}
+.ticks{position:relative}
+.ticks small:nth-child(2){position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.metric{gap:4px 14px}
+th:first-child,td:first-child{width:53%}
+a:focus-visible,summary:focus-visible{outline:3px solid #d6ad66;outline-offset:3px}
+@media(max-width:550px){
+ .over{font-size:12px}
+ .metric span{font-size:13px}
+ .row{flex-direction:column;align-items:start}
+ .ticks small{font-size:12px}
+ th:first-child,td:first-child{width:45%}
+ td small{white-space:nowrap}
+}
+@page{size:A4 portrait;margin:14mm 16mm}
+@media print{
+ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font:10pt/1.28 Arial,sans-serif;background:#fff}
+ nav a,.links,footer{display:none}
+ header{padding:4mm 0}
+ h1{font-size:24pt;margin:3mm 0 1mm}
+ h2{font-size:16pt;margin:1.5mm 0}
+ h3,summary{margin:2.5mm 0 1mm}
+ .metric strong{font-size:26pt}
+ .over,.row,small,.note{font-size:9.5pt}
+ p{margin:1.6mm 0}
+ main,.wrap{max-width:none;padding:0}
+ .wrap{padding-inline:6mm}
+ section{margin:3mm 0 0;padding:3mm 4mm}
+ section:nth-child(3){break-before:page}
+ table{font-size:9.5pt;line-height:1.18}
+ td,th{padding:.85mm 1mm}
+ td small{font-size:8pt}
+ .metric,.row,.ticks{break-inside:avoid}
+ details::details-content{content-visibility:visible}
+ summary{display:block;color:inherit}
+}
+
+
+</style>
+<header><div class="wrap"><nav><b>Matching Number Games</b><span>Invented by Ceebis</span><a href="Scorecard.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav>
+<h1>Ace vs. 1.8</h1>
+<p>Two-player rules 1.9 · Change your payment on an immediate buyback unless the card pairs automatically · 50 rounds maximum</p>
+<p>Ace won <b>2,762 of 5,200 games (53.12%)</b>. The two tests below were evaluated separately. The combined result gives an overview.</p>
+<div class="links"><a class="play" href="en.html">Play Ace ↗</a><a class="play" href="en.html#watch">Watch a game ↗</a></div>
+</div></header>
+<main>
+<section>
+ <div class="over">01　MAIN TEST · NODE.JS</div>
+ <h2>1,690 wins and 1,510 losses</h2>
+ <p>The players swapped seats on each of 1,600 deals. We fixed both strategies before playing the full planned sample with fresh random draws. We counted all 112 games decided by the initial deal.</p>
+ <div class="metric"><strong>52.81%</strong><span>Ace’s win rate<br>95% confidence interval of 51.61% to 54.02%</span></div>
+ <div class="chart" role="img" aria-label="Ace’s win rate and 95% confidence interval. The vertical line marks 50%."><div class="mid"></div><div class="whisker" style="left:58.036456428817054%;width:12.052087142365831%"></div><span style="left:64.06249999999997%"></span></div><div class="ticks"><small>40%</small><small>50% · even</small><small>60%</small></div>
+ <div class="row"><span>Ace won both on <b>241</b> deals</span><span>Split <b>1,208</b> deals</span><span>Ace lost both on <b>151</b> deals</span></div>
+ <p>Ace won 860 games (53.75%) when asking first and 830 (51.88%) when asking second. A two-sided exact sign test by deal gave <i>p</i> = 0.00000637. We verified all 133,677 actions.</p>
+</section>
+<section>
+ <div class="over">02　INDEPENDENT REMATCH · CHROME</div>
+ <h2>1,072 wins and 928 losses</h2>
+ <p>The players swapped seats on each of 1,000 new deals. We used the dealing routine in the archived Ace web game and played the matches directly in Chrome. The four-opponent edition retains the original decision code for both players.</p>
+ <div class="metric"><strong>53.60%</strong><span>Ace’s win rate<br>95% confidence interval of 52.12% to 55.08%</span></div>
+ <div class="chart" role="img" aria-label="Ace’s win rate and 95% confidence interval. The vertical line marks 50%."><div class="mid"></div><div class="whisker" style="left:60.58422523836404%;width:14.831549523271924%"></div><span style="left:68%"></span></div><div class="ticks"><small>40%</small><small>50% · even</small><small>60%</small></div>
+ <div class="row"><span>Ace won both on <b>153</b> deals</span><span>Split <b>766</b> deals</span><span>Ace lost both on <b>81</b> deals</span></div>
+ <p>Ace won 521 games (52.10%) when asking first and 551 (55.10%) when asking second. A two-sided exact sign test by deal gave <i>p</i> = 0.00000292. We verified all 79,057 actions.</p>
+</section>
+<section>
+ <div class="over">03　HOW THEY PLAYED</div>
+ <h2>Ace got more yeses on follow-up questions</h2>
+ <p>These are decisions the two players made during the same test. They faced different situations, so the percentages alone can’t establish which change improved the win rate.</p>
+ <table><thead><tr><th>Choice or outcome</th><th>Ace</th><th>1.8</th></tr></thead><tbody><tr><td>Asked for 0 on the opening turn</td><td>83.55%<small>1,290/1,544</small></td><td>53.50%<small>826/1,544</small></td></tr><tr><td>Asked for a number in hand on a first question¹</td><td>52.39%<small>5,713/10,904</small></td><td>61.48%<small>6,304/10,253</small></td></tr><tr><td>Got a yes on a follow-up question¹</td><td>45.84%<small>1,124/2,452</small></td><td>24.94%<small>531/2,129</small></td></tr><tr><td>Got a yes on a regular first question and held a match</td><td>17.62%<small>3,195/18,134</small></td><td>15.86%<small>2,855/18,004</small></td></tr><tr><td>Paid two cards when buying</td><td>96.18%<small>15,932/16,564</small></td><td>96.53%<small>15,372/15,924</small></td></tr></tbody></table>
+ <p class="note">¹ These rows cover numbers that neither player was publicly known to hold. They exclude 0, which has three copies. We counted the one-question opening turn, regular first questions and follow-ups separately. Each cell shows the count and total below the percentage.</p>
+ <h3>Two things to try</h3>
+ <p>When Ace opens by asking for 0, it might be bluffing. If you say no, check how many cards Ace has left and whether it has used the Small Gem. Ace can also learn your habits. If you usually try for a pair first and then buy a known card after a miss, what you pay can give away what you kept.</p>
+ <p>Ace usually pays two cards. If your second payment card would let Ace go out, consider paying just one or passing. If both hands would empty in a trade, the player taking the turn resolves first.</p>
+ <p>Choose 1.8 or Ace at the table. After the game, open Review to see the computer’s cards and the reasoning behind its moves.</p>
+</section>
+<section>
+ <div class="over">04　METHODS AND LIMITS</div>
+ <h2>Two fresh sets of deals with the same rules</h2>
+ <p>Ace learned to infer an entire hand from 1.8’s questions and trades. Its value network also trained on past 1.8 vs. 1.7 games and earlier matches under rules 1.9. At each step, the computer sees only its own cards and public information. It samples plausible hands and compares positions after different answers and payments. It cannot see the opponent’s hidden cards or future draw order.</p>
+ <p>We planned 1,600 deals for the main test. Success required both a 95% confidence interval above 50% and a two-sided exact test with <i>p</i> below 0.025. We averaged the two game scores for each deal, then calculated the mean and a normal-approximation interval across deals. The exact sign test compares only deals where Ace won both games or lost both. Split deals still count toward the win rate.</p>
+ <p>These results apply to the tested rules and this version of 1.8. They do not establish an optimal strategy or cover all possible opponents. The main test excludes 480 development games.</p>
+ <details><summary>Why replay the match in Chrome?</summary><p>In eight spot checks from the main test, Chrome and Node agreed on all 516 decisions. In a separate development game, 1.8 chose a different payment in round 19. The estimated probabilities differed by about 10⁻¹⁶, and 1.8 checked for exact equality to 1. Allowing a tiny tolerance in a diagnostic copy removed the discrepancy. We kept both original strategies unchanged for the official tests and ran the browser rematch on fresh deals.</p></details>
+ <p class="links"><a href="data/node.csv">Main test by deal</a><a href="data/chrome.csv">Rematch by deal</a><a href="data/summary.json">Combined data</a></p>
+</section>
+<footer><a href="en.html">Back to the table ↗</a>　Matching Number Games · Ace</footer></main></html>

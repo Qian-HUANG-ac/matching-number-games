@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching Number Games · 双人规则 1.9</title>
+<meta name="description" content="游戏发明者 Ceebis。双人版 1.9 的 28 张牌、提问、交易、立即买回与胜负判定。可双面打印在一张 A4 纸上。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103e36;--muted:#48635a;--line:#c8d7ce;--accent:#a44229;--warm:#fff2da;--soft:#ecf5e9;--paper:#fffef9}
+html{font:16px/1.76 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:#e8ede7;scroll-padding-top:18px}
+body,h1,h2,p,ol,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;background:var(--ink);border:0;border-radius:8px;color:white;padding:8px 18px;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid #c2582f;outline-offset:4px}
+nav,article{max-width:920px;margin:0 auto}
+nav,nav div,.mast,footer,.title,.deck,.pairdeck{display:flex;align-items:center}
+nav,.mast,footer,.title{justify-content:space-between}
+nav{font-size:.92em;gap:14px;padding:22px 4px;flex-wrap:wrap}
+nav div{gap:20px;flex-wrap:wrap}
+nav .start{font-weight:700}
+article{background:var(--paper);padding:48px 6% 34px;padding-inline:min(6%,60px);box-shadow:0 12px 30px #15392810;margin-bottom:32px}
+.mast{border-bottom:2px solid currentColor;padding-bottom:15px;gap:8px;flex-wrap:wrap}
+.brand{font:bold 1.4em/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+.mast span:last-child{font-size:.81em;letter-spacing:.08em;font-weight:700}
+.title{gap:8px;margin-top:22px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:clamp(28px,4.2vw,40px);line-height:1.32;letter-spacing:-.045em}
+.by{font-size:.9em;color:var(--muted)}
+.by b{color:var(--ink);font:700 1.16em Georgia,serif}
+.intro{margin-top:12px;font-size:1.09em}
+h2{display:flex;align-items:baseline;font-size:1.27em;line-height:1.42;gap:.55em;margin:1.13em 0 .4em;break-after:avoid}
+h2 em{font:italic 1.13em/1 Georgia,serif;color:var(--accent);font-variant-numeric:lining-nums}
+p+p,table+p{margin-top:.45em}
+.deck{margin:.85em 0;gap:7px;justify-content:space-between}
+.rank{width:3.75%;min-width:1.85em;aspect-ratio:3/4;display:inline-grid;place-items:center;border:1.25px solid currentColor;border-radius:.28em;color:var(--ink);font:700 1.1em/1 Georgia,serif;background:white;box-shadow:2px 2px var(--paper),3px 3px var(--ink)}
+.deck .rank:nth-child(2){color:var(--accent);box-shadow:2px 2px var(--paper),3px 3px var(--accent),5px 5px var(--paper),6px 6px var(--accent)}
+.special{border-left:1px solid var(--line);margin-left:.5em;padding-left:1em;font-size:.86em;line-height:1.55;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.6em .8em;border-bottom:1px solid var(--line)}
+th{background:var(--soft);border-top:1px solid var(--line)}
+td:first-child{font-weight:700}
+.turns td:first-child{white-space:nowrap}
+.flow{padding:0;list-style:none;counter-reset:step}
+.flow li{position:relative;padding-left:2em;counter-increment:step}
+.flow li+li{margin-top:.5em}
+.flow li:before{content:counter(step);position:absolute;left:0;top:.28em;display:grid;place-items:center;font:700 .88em/1 Georgia,serif;border:1px solid var(--ink);width:1.3em;aspect-ratio:1;border-radius:100%}
+.flow b{margin-right:.5em}
+aside{border-left:3px solid var(--accent);background:var(--warm);padding:.8em 1em;margin-top:.85em}
+.example{font-size:.95em}
+aside b,.no{color:var(--accent)}
+.yes{color:#006149}
+.return td:nth-child(2){white-space:nowrap;font-weight:700}
+.return td:first-child{width:38%}
+.return td:nth-child(2){width:14%}
+.powers{display:grid;grid-template-columns:5em 1fr}
+.powers>*{border-bottom:1px solid var(--line);padding:.52em 0}
+dt{font-weight:700}
+.end{color:var(--muted);font-size:.91em;margin-top:.65em}
+footer{gap:10px;color:var(--muted);font-size:.81em;line-height:1.55;border-top:1px solid var(--line);padding-top:.8em;margin-top:2em}
+footer b{white-space:nowrap;font:italic 1.25em/1 Georgia,serif;color:var(--ink)}
+@media screen and (max-width:960px){nav{padding-inline:5%}article{padding:32px 5%}}
+@media screen and (max-width:780px){
+ .deck{display:none}.mast{gap:7px;align-items:baseline}.brand{font-size:1.18em}
+ nav{gap:8px;padding-block:16px}nav div{gap:13px;font-size:14px}
+ .mast span:last-child{font-size:.76em}.intro{font-size:1.02em}
+ .by{font-size:.87em}h2{font-size:1.17em}th,td{font-size:.94em;padding:.55em .38em}
+ .powers{grid-template-columns:4em 1fr}dd{line-height:1.66}.return td:first-child{width:34%}
+ .turns td:first-child{white-space:normal;width:23%}
+}
+@media screen and (max-width:430px){
+ .return thead{display:none}.return tbody,.return tr{display:block}
+ .return tr{position:relative;padding:.65em 0;border-bottom:1px solid var(--line)}
+ .return td{display:block;border:0;padding:0}
+ .return td:first-child{padding-right:4em;width:auto}
+ .return td:nth-child(2){position:absolute;top:.65em;right:.2em;width:auto}
+ .return td:last-child{color:var(--muted);margin-top:.25em}
+}
+@page{size:A4 portrait;margin:14mm 16mm 13mm}
+@media print{
+ :root{--paper:#fff;--line:#a9b8b2}
+ html{font-size:10.35pt;line-height:1.53;background:#fff;color:#143a33;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{padding:0}
+ nav{display:none}
+ article{display:flex;flex-direction:column;min-height:267mm;max-width:none;padding:0;margin:0;box-shadow:none;break-after:page}
+ article:last-child{break-after:auto}
+ .mast{padding-bottom:3.4mm}.brand{font-size:16pt}.mast span:last-child{font-size:9pt}
+ h1{font-size:22pt}.title{margin-top:4mm}.intro{margin-top:2.5mm;font-size:11.2pt}
+ h2{margin:4.25mm 0 1.55mm;font-size:13.6pt}.deck{margin:2.6mm 0}
+ .rank{min-width:1.7em;font-size:11pt}.special{font-size:9pt}
+ table{font-size:10.1pt}th,td{padding:1.55mm 2.4mm}
+ .return th,.return td{padding:1.24mm 2.4mm}
+ .flow li+li{margin-top:1.45mm}
+ .powers>*{padding:1.3mm 0}
+ .example{font-size:10.1pt}
+ .end{font-size:9.6pt}
+ aside{padding:2.25mm 3.2mm;margin-top:2.4mm}
+ footer{margin-top:auto;border:0;padding-top:4mm;font-size:9pt}
+ footer span{border-top:1px solid var(--line);padding-top:2mm;flex:1}
+ footer b{padding-top:2mm}
+ table,aside,li{break-inside:avoid}
+}
+.switchPrint{display:block;width:fit-content;margin:6px 12px 0 auto;color:#185446;background:#fff9e7;padding:5px 12px;border:1px solid #91ad91;border-radius:20px;font:bold 14px system-ui}@media print{.switchPrint{display:none!important}}</style>
+</head>
+<body><a href="Rules-en.html" hreflang="en" lang="en" class="switchPrint">English</a>
+<nav aria-label="规则导航">
+  <div><a class="start" href="index.html">开始对战 ↗</a><a href="Cards.html">打印纸牌</a><a href="#buyback">立即买回</a><a href="#gems">特殊牌</a></div>
+  <button type="button" onclick="window.print()">打印双面 A4</button>
+</nav>
+<main>
+<article id="start">
+  <header class="mast"><span class="brand">Matching Number Games</span><span>1.9　/　双人规则</span></header>
+  <div class="title"><h1>先清空手牌的人赢</h1><span class="by">游戏发明者　<b>Ceebis</b></span></div>
+  <p class="intro">问对手有没有某个数字。问中了，就可以用一张或两张手牌买走它。凑成一对就放下。你可以问自己没有的数字，但回答必须诚实。</p>
+  <h2><em>01</em>备好 28 张牌</h2>
+  <p>从 −1 到 10，每个整数各两张。再加一张 0、一张骷髅、一颗大宝石和一颗小宝石。整副牌共有三个 0。另备纸笔记录轮数。</p>
+  <div class="deck" aria-hidden="true">
+    <span class="rank">−1</span><span class="rank">0</span><span class="rank">1</span><span class="rank">2</span><span class="rank">3</span><span class="rank">4</span><span class="rank">5</span><span class="rank">6</span><span class="rank">7</span><span class="rank">8</span><span class="rank">9</span><span class="rank">10</span>
+    <span class="special">25 张数字牌<br>＋ 3 张特殊牌</span>
+  </div>
+  <p>每局随机定甲乙。洗匀后，<b>乙先拿牌，甲先行动</b>。从乙开始交替发牌，每人四张。其余牌背朝上作摸牌堆，旁边留出回收堆。发完后乙先结算，若乙没赢再由甲结算。起手就清空也算赢，不重发。</p>
+  <h2><em>02</em>每轮固定先甲后乙</h2>
+  <table class="turns">
+    <thead><tr><th scope="col">轮次</th><th scope="col">甲的回合</th><th scope="col">乙的回合</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 轮</td><td>不摸牌，至多问一次</td><td>不摸牌，至多问两次</td></tr>
+      <tr><td>第 2 至 50 轮</td><td>先摸一张，结算后至多问两次</td><td>先摸一张，结算后至多问两次</td></tr>
+    </tbody>
+  </table>
+  <p>两人各有一个回合，合起来算一轮。只在自己回合开始时摸牌。摸牌堆空了，就把回收堆全部洗匀作新的摸牌堆，再摸一张。</p>
+  <h2><em>03</em>轮到你时</h2>
+  <ol class="flow">
+    <li><b>准备</b>按上表摸牌并结算。你可以先使用宝石，也可以留到稍后。</li>
+    <li><b>提问</b>可以不问。若问，只能问一个数字，例如“你有 7 吗？”对手必须说“有”或“没有”，答错立即判负。只有第一问落空且还有次数，才能再问一个不同的数字。也可以停问。</li>
+    <li><b>购买</b>一旦问中，提问结束。你可放弃购买，或拿走对方一张该数字的牌，交出交易前自己手里的一张或两张。你选付款牌，对手不能拒绝。特殊牌和同号牌都能付，刚买到的牌不能用来付款。<b>立即买回时见背面。</b></li>
+    <li><b>收尾</b>无论有没有问或买，都可再使用手中的宝石，然后交给对方行动。两问之间、问中后决定买不买时，都不能插入宝石动作。</li>
+  </ol>
+  <h2><em>04</em>怎样结算</h2>
+  <p>先把所有相同数字的对子正面放进回收堆。−1 与 1 不配，三个 0 放下一对，留一个。若恰好剩两张且其中有大宝石，自动一起放下。<b>手牌清空立即获胜</b>，之后的步骤都不再进行。</p>
+  <aside class="example"><b>先交完，再判胜。</b>买牌或赠牌时，全部交付后由主动方先结算，没赢才轮到对方。假如双方各有 2、5、8，甲买 2 付 5 和 8，双方都能配完，甲先赢。若甲还多一张骷髅，乙就赢了。</aside>
+  <footer><span>双面打印可沿长边翻页。背面有买回示例、特殊牌和第 50 轮判胜。</span><b>1 / 2</b></footer>
+</article>
+<article id="buyback">
+  <header class="mast"><span class="brand">Matching Number Games</span><span>1.9　/　双人规则</span></header>
+  <div class="title"><h1>买回时，能原样付回吗？</h1><span class="by">游戏发明者　<b>Ceebis</b></span></div>
+  <p class="intro">对手刚买走的数字，你紧接着就可以买回。<b>如果买回的牌不能在这笔交易中自动配掉，付款就不能与对手刚给你的完全一样。</b></p>
+  <h2><em>05</em>只看上一个人的回合</h2>
+  <p>只对<b>同一数字</b>比较付款的张数和牌面。同号算相同，顺序不计。换一张、全换或改变张数都行。赠牌不计入付款。跨轮、先摸牌、先用宝石或第一问落空都不解除限制。买其他数字不受限。你结束回合后，对手只看你这回合的购买。没买就没有限制。</p>
+  <h2><em>06</em>对手刚用 2 和 5 买走你的 7</h2>
+  <table class="return">
+    <thead><tr><th scope="col">现在你问中了 7</th><th scope="col">能买回吗</th><th scope="col">判断依据</th></tr></thead>
+    <tbody>
+      <tr><td>付 5、2，另有 8</td><td class="no">不行</td><td>只换顺序，两张牌还是一样。</td></tr>
+      <tr><td>付 2、8 或 8、9</td><td class="yes">可以</td><td>至少换了一张，买来不配对也行。</td></tr>
+      <tr><td>只付 2</td><td class="yes">可以</td><td>从两张改成一张，张数不同。</td></tr>
+      <tr><td>付 2、5，手里还留着 7</td><td class="yes">可以</td><td>收到的 7 会和留下的 7 自动配掉。</td></tr>
+      <tr><td>付 2、5，只留下大宝石</td><td class="yes">可以</td><td>买回后只剩 7 和大宝石，自动配完。</td></tr>
+      <tr><td>付 2、5，留下大宝石和 8</td><td class="no">不行</td><td>还剩三张。计划稍后用大宝石不算。</td></tr>
+    </tbody>
+  </table>
+  <aside class="example"><b>单付也一样。</b>若对手刚才只付了一张 2，买回的 7 又不能自动配掉，你可以付 8 或付 2、8，不能只付 2。若手里只有这张 2，只能放弃购买。已问中就不能改问。</aside>
+  <h2 id="gems"><em>07</em>三张特殊牌</h2>
+  <dl class="powers">
+    <dt>骷髅</dt><dd>只能和大宝石配对。可以用于付款或赠送，留在手里算一张。</dd>
+    <dt>大宝石</dt><dd>只剩它和另一张时自动配掉。否则，你可以在自己的宝石行动时间，选任意另一张手牌与它一起放下，包括小宝石或骷髅。大宝石转手后仍然有效。</dd>
+    <dt>小宝石</dt><dd>发到或摸到时点亮。亮着时，可以把另一张手牌送给对手，自己保留小宝石。用过或转手即熄灭，传回来也无效。只有洗回再摸到才重新点亮。</dd>
+  </dl>
+  <p class="end">两颗宝石都在手时可以依次使用，每次用完立即结算。标记小宝石状态时别暴露牌背。</p>
+  <h2><em>08</em>公开信息和最后一轮</h2>
+  <p>手牌张数、问答、交易、赠送、配对和回收堆公开。摸到的牌和未展示的手牌保密。</p>
+  <p><b>第 50 轮照常进行。</b>乙结束回合后若还无人清空，就比较手牌张数。少者胜，相同则乙胜。轮末不再摸牌。任何一方认输，对方立即获胜。</p>
+  <footer><span>这两页适用于 1.9 默认双人版。三至六人另有发牌、行动顺序和胜负规则。</span><b>2 / 2</b></footer>
+</article>
+</main>
+</body>
+</html>

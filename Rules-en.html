@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching Number Games · Two-player rules 1.9</title>
+<meta name="description" content="How to play Matching Number Games, invented by Ceebis. Two-player rules 1.9 with examples of immediate buybacks. Print on both sides of one A4 sheet.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103e36;--muted:#48635a;--line:#c8d7ce;--accent:#a44229;--warm:#fff2da;--soft:#ecf5e9;--paper:#fffef9}
+html{font:16px/1.76 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:#e8ede7;scroll-padding-top:18px}
+body,h1,h2,p,ol,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;background:var(--ink);border:0;border-radius:8px;color:white;padding:8px 18px;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid #c2582f;outline-offset:4px}
+nav,article{max-width:920px;margin:0 auto}
+nav,nav div,.mast,footer,.title,.deck,.pairdeck{display:flex;align-items:center}
+nav,.mast,footer,.title{justify-content:space-between}
+nav{font-size:.92em;gap:14px;padding:22px 4px;flex-wrap:wrap}
+nav div{gap:20px;flex-wrap:wrap}
+nav .start{font-weight:700}
+article{background:var(--paper);padding:48px 6% 34px;padding-inline:min(6%,60px);box-shadow:0 12px 30px #15392810;margin-bottom:32px}
+.mast{border-bottom:2px solid currentColor;padding-bottom:15px;gap:8px;flex-wrap:wrap}
+.brand{font:bold 1.4em/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+.mast span:last-child{font-size:.81em;letter-spacing:.08em;font-weight:700}
+.title{gap:8px;margin-top:22px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:clamp(28px,4.2vw,40px);line-height:1.32;letter-spacing:-.045em}
+.by{font-size:.9em;color:var(--muted)}
+.by b{color:var(--ink);font:700 1.16em Georgia,serif}
+.intro{margin-top:12px;font-size:1.09em}
+h2{display:flex;align-items:baseline;font-size:1.27em;line-height:1.42;gap:.55em;margin:1.13em 0 .4em;break-after:avoid}
+h2 em{font:italic 1.13em/1 Georgia,serif;color:var(--accent);font-variant-numeric:lining-nums}
+p+p,table+p{margin-top:.45em}
+.deck{margin:.85em 0;gap:7px;justify-content:space-between}
+.rank{width:3.75%;min-width:1.85em;aspect-ratio:3/4;display:inline-grid;place-items:center;border:1.25px solid currentColor;border-radius:.28em;color:var(--ink);font:700 1.1em/1 Georgia,serif;background:white;box-shadow:2px 2px var(--paper),3px 3px var(--ink)}
+.deck .rank:nth-child(2){color:var(--accent);box-shadow:2px 2px var(--paper),3px 3px var(--accent),5px 5px var(--paper),6px 6px var(--accent)}
+.special{border-left:1px solid var(--line);margin-left:.5em;padding-left:1em;font-size:.86em;line-height:1.55;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.95em;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.6em .8em;border-bottom:1px solid var(--line)}
+th{background:var(--soft);border-top:1px solid var(--line)}
+td:first-child{font-weight:700}
+.turns td:first-child{white-space:nowrap}
+.flow{padding:0;list-style:none;counter-reset:step}
+.flow li{position:relative;padding-left:2em;counter-increment:step}
+.flow li+li{margin-top:.5em}
+.flow li:before{content:counter(step);position:absolute;left:0;top:.28em;display:grid;place-items:center;font:700 .88em/1 Georgia,serif;border:1px solid var(--ink);width:1.3em;aspect-ratio:1;border-radius:100%}
+.flow b{margin-right:.5em}
+aside{border-left:3px solid var(--accent);background:var(--warm);padding:.8em 1em;margin-top:.85em}
+.example{font-size:.95em}
+aside b,.no{color:var(--accent)}
+.yes{color:#006149}
+.return td:nth-child(2){white-space:nowrap;font-weight:700}
+.return td:first-child{width:38%}
+.return td:nth-child(2){width:14%}
+.powers{display:grid;grid-template-columns:5em 1fr}
+.powers>*{border-bottom:1px solid var(--line);padding:.52em 0}
+dt{font-weight:700}
+.end{color:var(--muted);font-size:.91em;margin-top:.65em}
+footer{gap:10px;color:var(--muted);font-size:.81em;line-height:1.55;border-top:1px solid var(--line);padding-top:.8em;margin-top:2em}
+footer b{white-space:nowrap;font:italic 1.25em/1 Georgia,serif;color:var(--ink)}
+@media screen and (max-width:960px){nav{padding-inline:5%}article{padding:32px 5%}}
+@media screen and (max-width:780px){
+ .deck{display:none}.mast{gap:7px;align-items:baseline}.brand{font-size:1.18em}
+ nav{gap:8px;padding-block:16px}nav div{gap:13px;font-size:14px}
+ .mast span:last-child{font-size:.76em}.intro{font-size:1.02em}
+ .by{font-size:.87em}h2{font-size:1.17em}th,td{font-size:.94em;padding:.55em .38em}
+ .powers{grid-template-columns:4em 1fr}dd{line-height:1.66}.return td:first-child{width:34%}
+ .turns td:first-child{white-space:normal;width:23%}
+}
+@media screen and (max-width:430px){
+ .return thead{display:none}.return tbody,.return tr{display:block}
+ .return tr{position:relative;padding:.65em 0;border-bottom:1px solid var(--line)}
+ .return td{display:block;border:0;padding:0}
+ .return td:first-child{padding-right:4em;width:auto}
+ .return td:nth-child(2){position:absolute;top:.65em;right:.2em;width:auto}
+ .return td:last-child{color:var(--muted);margin-top:.25em}
+}
+@page{size:A4 portrait;margin:14mm 16mm 13mm}
+@media print{
+ :root{--paper:#fff;--line:#a9b8b2}
+ html{font-size:10.35pt;line-height:1.53;background:#fff;color:#143a33;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{padding:0}
+ nav{display:none}
+ article{display:flex;flex-direction:column;min-height:267mm;max-width:none;padding:0;margin:0;box-shadow:none;break-after:page}
+ article:last-child{break-after:auto}
+ .mast{padding-bottom:3.4mm}.brand{font-size:16pt}.mast span:last-child{font-size:9pt}
+ h1{font-size:22pt}.title{margin-top:4mm}.intro{margin-top:2.5mm;font-size:11.2pt}
+ h2{margin:4.25mm 0 1.55mm;font-size:13.6pt}.deck{margin:2.6mm 0}
+ .rank{min-width:1.7em;font-size:11pt}.special{font-size:9pt}
+ table{font-size:10.1pt}th,td{padding:1.55mm 2.4mm}
+ .return th,.return td{padding:1.24mm 2.4mm}
+ .flow li+li{margin-top:1.45mm}
+ .powers>*{padding:1.3mm 0}
+ .example{font-size:10.1pt}
+ .end{font-size:9.6pt}
+ aside{padding:2.25mm 3.2mm;margin-top:2.4mm}
+ footer{margin-top:auto;border:0;padding-top:4mm;font-size:9pt}
+ footer span{border-top:1px solid var(--line);padding-top:2mm;flex:1}
+ footer b{padding-top:2mm}
+ table,aside,li{break-inside:avoid}
+}
+
+html{font:16px/1.53 "Segoe UI",Arial,sans-serif}
+.turns td:first-child{width:12%}
+.turns td:not(:first-child){width:44%}
+.return td:first-child{width:35%}
+.return td:nth-child(2){width:15%}
+.powers{grid-template-columns:6.5em 1fr}
+.mast span:last-child{letter-spacing:.045em}
+.intro{line-height:1.45}
+@media screen and (max-width:780px){
+  nav div{gap:7px 14px}
+  .turns td:first-child{width:16%}
+  .return th,.return td,.turns td,.turns th{overflow-wrap:anywhere}
+  .powers{grid-template-columns:min(26%,6.5em) 1fr;gap:0 .5em}
+}
+@media screen and (max-width:430px){
+  .turns th,.turns td{font-size:.865em}
+  .turns td:first-child{width:20%}
+  .return td:first-child,.return td:nth-child(2){width:auto}
+}
+@media print{
+ html{font:10pt/1.3 Arial,sans-serif}
+ #start{font-size:10.4pt;line-height:1.38}
+ #start h2{margin-top:4mm}
+ .title{margin-top:3mm}
+ h1{font-size:21pt}
+ .intro{font-size:10.75pt;line-height:1.32}
+ h2{margin:3.1mm 0 1.1mm;font-size:13pt}
+ table{font-size:9.8pt;line-height:1.25}
+ .example{font-size:9.8pt}
+ .deck{margin:1.8mm 0}
+ .flow li+li{margin-top:1mm}
+ .flow li:before{top:.12em}
+ footer{font-size:8.7pt;padding-top:2mm}
+ .end{font-size:9.3pt}
+ .mast span:last-child{font-size:9pt}
+ .powers>*{padding:1.05mm 0}
+}
+
+
+</style>
+</head>
+<body>
+<nav aria-label="Rules and printing">
+  <div><a class="start" href="en.html">Play ↗</a><a href="Cards-en.html">Print cards</a><a href="#buyback">Buybacks</a><a href="#gems">Special cards</a><a href="Rules.html" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+  <button type="button" onclick="window.print()">Print on both sides of A4</button>
+</nav>
+<main>
+<article id="start">
+  <header class="mast"><span class="brand">Matching Number Games</span><span>1.9　/　TWO PLAYERS</span></header>
+  <div class="title"><h1>Empty your hand first to win</h1><span class="by">Invented by <b>Ceebis</b></span></div>
+  <p class="intro">Ask for a number. If your opponent has it, you can buy it with one or two of your cards. Lay down matching pairs. You can ask for a number you don’t have, but you must always answer honestly.</p>
+  <h2><em>01</em>Set up the 28-card deck</h2>
+  <p>Use two of each number from −1 to 10, plus one extra 0, a Skull, a Large Gem and a Small Gem. That makes three 0s in all. Have a pencil and paper handy to count rounds.</p>
+  <div class="deck" aria-hidden="true">
+    <span class="rank">−1</span><span class="rank">0</span><span class="rank">1</span><span class="rank">2</span><span class="rank">3</span><span class="rank">4</span><span class="rank">5</span><span class="rank">6</span><span class="rank">7</span><span class="rank">8</span><span class="rank">9</span><span class="rank">10</span>
+    <span class="special">25 number cards<br>+ 3 special cards</span>
+  </div>
+  <p>Choose A and B at random. Shuffle once. <b>B gets the first card. A takes the first turn.</b> Deal one card at a time, alternating until both have four. Leave the other cards face down in order as the draw pile, with space for a discard pile. B resolves their opening hand first (see 04), then A if B hasn’t won. An opening win counts. Don’t redeal.</p>
+  <h2><em>02</em>A goes first in every round</h2>
+  <table class="turns">
+    <thead><tr><th scope="col">Round</th><th scope="col">A’s turn</th><th scope="col">B’s turn</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>No draw. Ask once at most.</td><td>No draw. Ask up to twice.</td></tr>
+      <tr><td>2–50</td><td>Draw one, resolve, then ask up to twice.</td><td>Draw one, resolve, then ask up to twice.</td></tr>
+    </tbody>
+  </table>
+  <p>One turn each makes a round. Draw from the top only at the start of your turn. If you need to draw and the pile is empty, shuffle all discards into a fresh draw pile first. If both piles are empty, skip the draw.</p>
+  <h2><em>03</em>On your turn</h2>
+  <ol class="flow">
+    <li><b>Prepare.</b>Draw as shown above and resolve your hand. You can use gems now or save them for later.</li>
+    <li><b>Ask.</b>You may pass. Ask for one number at a time, such as “Do you have a 7?” Your opponent must answer yes or no. A false answer loses immediately. After a no, you may ask for a different number if you have a second question left. You can also stop.</li>
+    <li><b>Buy.</b>A yes ends your questions. Pass or take one copy of that number and pay one or two cards from your original hand. You choose the payment. Your opponent must accept it. You can pay with special cards or a matching number, but never with the card you just bought. <b>See 05 for buybacks.</b></li>
+    <li><b>Finish.</b>Whether you asked or bought anything, you may use gems before ending your turn. You can’t use them between questions or between a yes and your decision to buy or pass.</li>
+  </ol>
+  <h2><em>04</em>Resolve your hand</h2>
+  <p>Put all pairs of identical numbers face up in the discard pile. −1 and 1 don’t match. Three 0s leave one 0. If exactly two cards remain and one is the Large Gem, discard both automatically. <b>An empty hand wins immediately.</b> Stop playing as soon as someone wins.</p>
+  <aside class="example"><b>Complete the exchange first.</b> After a purchase or gift, the player taking the turn resolves first. If they haven’t won, the other player resolves. Suppose both hold 2, 5 and 8. A buys the 2 with 5 and 8. Both can go out, so A wins. If A also held the Skull, B would win.</aside>
+  <footer><span>Print double-sided and flip on the long edge. See the back for buybacks, special cards and the final round.</span><b>1 / 2</b></footer>
+</article>
+<article id="buyback">
+  <header class="mast"><span class="brand">Matching Number Games</span><span>1.9　/　TWO PLAYERS</span></header>
+  <div class="title"><h1>Can you pay the same cards back?</h1><span class="by">Invented by <b>Ceebis</b></span></div>
+  <p class="intro">You can buy back a number your opponent just bought from you. <b>Change the payment unless the card you buy back pairs automatically as part of this exchange.</b></p>
+  <h2><em>05</em>Look only at your opponent’s last turn</h2>
+  <p>The restriction applies only to <b>the same number</b>. Compare the number of cards and their faces, ignoring order. Change at least one card or pay a different number of cards. Gifts don’t count as payment.</p>
+  <p>Starting a new round, drawing, using a gem or getting a no on your first question doesn’t lift the restriction. You’re free to buy another number. On your opponent’s next turn, only your purchase this turn matters. If you didn’t buy anything, there’s no restriction.</p>
+  <h2><em>06</em>Your opponent just bought your 7 with a 2 and a 5</h2>
+  <table class="return">
+    <thead><tr><th scope="col">You ask for 7 and hear yes</th><th scope="col">Allowed?</th><th scope="col">Why?</th></tr></thead>
+    <tbody>
+      <tr><td>Pay 5 and 2, keeping an 8</td><td class="no">No</td><td>Reversing the order keeps the same payment.</td></tr>
+      <tr><td>Pay 2 and 8, or 8 and 9</td><td class="yes">Yes</td><td>At least one card changed. No pair required.</td></tr>
+      <tr><td>Pay only 2</td><td class="yes">Yes</td><td>You’re paying one card instead of two.</td></tr>
+      <tr><td>Pay 2 and 5, keeping a 7</td><td class="yes">Yes</td><td>The two 7s pair automatically.</td></tr>
+      <tr><td>Pay 2 and 5, keeping only the Large Gem</td><td class="yes">Yes</td><td>Only the 7 and the Large Gem remain, so they pair automatically.</td></tr>
+      <tr><td>Pay 2 and 5, keeping the Large Gem and an 8</td><td class="no">No</td><td>You’d have three cards left. Planning to use the Large Gem later doesn’t count.</td></tr>
+    </tbody>
+  </table>
+  <aside class="example"><b>The same rule applies to one-card payments.</b> Suppose your opponent paid only a 2 and the 7 won’t pair automatically. You may pay 8, or 2 and 8, but you can’t pay just 2. If that 2 is your only card, you must pass. A yes ends your questions even if you pass.</aside>
+  <h2 id="gems"><em>07</em>Three special cards</h2>
+  <dl class="powers">
+    <dt>Skull</dt><dd>Pairs only with the Large Gem. You can use it as payment or give it away. It counts as one card in your hand.</dd>
+    <dt>Large Gem</dt><dd>Pairs automatically with your last other card. Otherwise you can use it at the start or end of your turn to discard it with any other card, even the Small Gem or Skull. It still works after changing hands.</dd>
+    <dt>Small Gem</dt><dd>Lights up when dealt or drawn. While lit, it lets you give your opponent one other card. Keep the Small Gem. It goes dark when used or transferred and stays dark even if returned. It lights up again only when drawn after a reshuffle.</dd>
+  </dl>
+  <p class="end">If you have both gems, you may use them in sequence. Resolve after each use. Track the Small Gem’s status without marking the back of the card.</p>
+  <h2><em>08</em>Public information and the final round</h2>
+  <p>Everyone can see hand sizes, questions, answers, trades, gifts, pairs and the discard pile. Keep draws and unrevealed cards private.</p>
+  <p><b>Play round 50 as usual.</b> If neither hand is empty after B’s turn, the smaller hand wins. B wins ties. No one draws again. If a player concedes at any time, the other wins immediately.</p>
+  <footer><span>These are the default two-player rules for 1.9. Games with three to six players use different rules.</span><b>2 / 2</b></footer>
+</article>
+</main>
+</body>
+</html>
